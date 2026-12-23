@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$url">
+<meta name="theme-color" content="#fffaea">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-itunes-app" content="app-id=$app_id, affiliate-data=$campaign">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="かんじ日和">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="${url}images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="かんじ日和 小学${grade}年生の漢字書き取りアプリ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="images/icon-96.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="../assets/site/site.css">
+<script type="module" src="../assets/site/site.js"></script>
+$json_ld
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="top">
+  <a class="brand" href="./"><img src="images/icon.webp" width="256" height="256" alt=""><span>かんじ日和<small>小学${grade}年生</small></span></a>
+  <nav aria-label="ページ内"><a href="#learn">学習</a><a href="#toys">おもちゃ</a><a href="#price">料金</a><a href="#faq">質問</a></nav>
+  <a class="get small" href="$store_url">無料で入手</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <h1><span class="lead-in">小学${grade}年生の漢字 書き取りアプリ</span>書くから、<br><em>覚える。</em></h1>
+    <p>${grade}年生で習う${kanji_count}字を、画面に書いて練習します。書き順までその場でチェック。がんばった分はコインになって、3Dのおもちゃと交換できます。</p>
+    <a class="get" href="$store_url"><i aria-hidden="true"></i>App Store で無料ダウンロード</a>
+    <p class="terms"><span>${free_count}字まで無料</span><b>／</b><span>全${kanji_count}字は${price}円の買い切り</span><b>／</b><span>広告なし</span></p>
+  </div>
+  <div class="hero-stage">
+    <div class="paper">
+      <p class="question">こん虫の<u>ひょう</u>本を作る。</p>
+      <svg id="hero-kanji" class="masu" viewBox="0 0 109 109" role="img" aria-label="「$hero_kanji」を1画ずつ書いて、赤い丸がつくようす" data-autoplay>
+        <path class="guide" d="M54.5 0V109M0 54.5H109"/>
+        $hero_ghost
+        <g class="strokes">$hero_strokes</g>
+        <path class="maru" pathLength="1" d="M30 20C50 1 86 3 98 32C110 64 92 100 58 104C24 107 3 82 8 50C11 30 26 14 46 8"/>
+      </svg>
+      <button type="button" class="again" data-replay="hero-kanji">もう一回書く</button>
+    </div>
+    <img class="hero-toy" src="../assets/toys/ufo-catcher.webp" width="468" height="640" alt="アプリの3Dおもちゃ、クレーンゲーム">
+  </div>
+</section>
+
+<section class="movie" aria-labelledby="movie-title">
+  <h2 id="movie-title">29秒でわかる、かんじ日和</h2>
+  <div class="movie-frame">
+    <video class="wide" controls playsinline preload="none" poster="video/poster-wide.jpg" width="1200" height="900" aria-label="紹介動画。漢字を書く、まちがいを直す、スタンプとコインをもらう、おもちゃで遊ぶ、までの流れ"><source src="video/preview-wide.mp4" type="video/mp4"></video>
+    <video class="tall" controls playsinline preload="none" poster="video/poster-tall.jpg" width="664" height="1440" aria-label="紹介動画（縦画面）。漢字を書く、まちがいを直す、スタンプとコインをもらう、おもちゃで遊ぶ、までの流れ"><source src="video/preview-tall.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<div id="learn">
+<section class="feature coral">
+  <div class="text">
+    <h2>書いたら、<br><em>その場で判定。</em></h2>
+    <p>文の中の読みを見て、漢字を1字ずつ書きます。見ているのは、線の数や位置、つながり、書き順です。点数はつけず、「この線がたりないよ」のように、どこを直すかを短い言葉で伝えます。</p>
+    <p>指でも書けて、iPad では Apple Pencil も使えます。</p>
+  </div>
+  <picture class="shot"><source media="(max-width: 600px)" srcset="images/write-phone.webp" width="640" height="1385"><img src="images/write-ipad.webp" width="1400" height="972" alt="書き取り画面。「標」を書いて大きな赤い丸と「ばっちり！」がついたところ" loading="lazy" decoding="async"></picture>
+</section>
+
+<section class="feature blue flip">
+  <div class="text">
+    <h2>書き順だって、<br><em>ひと目で。</em></h2>
+    <p>${kanji_count}字すべてに、1画ずつ動くお手本があります。字をえらぶと、ここでも書き順を見られます。</p>
+    <fieldset class="picker" data-stroke-picker="demo-kanji"><legend>字をえらぶ</legend>
+$picker
+    </fieldset>
+    <p><a href="kanji/">${grade}年生の漢字${kanji_count}字の一覧と書き順を見る</a></p>
+  </div>
+  <div class="paper demo">
+    <svg id="demo-kanji" class="masu" viewBox="0 0 109 109" role="img" aria-label="「$picker_first」の書き順（${picker_count}画）" data-autoplay>
+      <path class="guide" d="M54.5 0V109M0 54.5H109"/>
+      <g class="strokes">$picker_strokes</g>
+    </svg>
+    <button type="button" class="again" data-replay="demo-kanji">書き順をもう一度</button>
+  </div>
+</section>
+
+<section class="feature lavender">
+  <div class="text">
+    <h2>苦手な字は、<br><em>忘れたころに、<br>もう一度。</em></h2>
+    <p>まちがえた字はアプリが覚えていて、日をあけて自動で出題します。何を練習するか、おうちの方が選ぶ必要はありません。</p>
+    <p>「学習のきろく」では、学習した日数や書いた字数、苦手な字がひと目でわかります。</p>
+  </div>
+  <picture class="shot"><source media="(max-width: 600px)" srcset="images/record-phone.webp" width="640" height="1385"><img src="images/record-ipad.webp" width="1400" height="972" alt="学習のきろく画面。学習済み26字、この7日間の問題数、苦手な漢字3字が並ぶ" loading="lazy" decoding="async"></picture>
+</section>
+
+<section class="feature sage flip">
+  <div class="text">
+    <h2>「今日もやろう」が、<br><em>続く。</em></h2>
+    <p>標準は1日8問、5分ほど。最後まで終えるとスタンプがひとつ増えます。1日休んでもスタンプは消えません。</p>
+    <p>問題の数は6問・8問・12問から選べます。学習の時間をお知らせする通知も、保護者の画面で設定できます。</p>
+  </div>
+  <picture class="shot"><source media="(max-width: 600px)" srcset="images/stamp-phone.webp" width="640" height="1385"><img src="images/stamp-ipad.webp" width="1400" height="972" alt="まいにちスタンプカードの画面。20個のうち7個たまり、5個ごとにボーナスコインがもらえる" loading="lazy" decoding="async"></picture>
+</section>
+</div>
+
+<section class="toys" id="toys" aria-labelledby="toys-title">
+  <div class="toys-head">
+    <h2 id="toys-title">勉強の先に、<em>ワクワクが。</em></h2>
+    <p>漢字を書いてためたコインで、おもちゃ屋さんへ。どれも実際に動かして遊べる3Dのおもちゃです。このミニカーも、アプリに入っているモデルそのもの。まわしてみてください。</p>
+  </div>
+  <div class="car" data-model="../assets/toys/retro-car.toymesh">
+    <div class="car-view">
+      <img src="../assets/toys/retro-car-mint.webp" width="480" height="289" alt="ミニカー・レトロミント" loading="lazy" decoding="async">
+      <canvas tabindex="0" role="img" aria-label="ミニカーの3Dモデル。左右にドラッグ、または矢印キーで回せます"></canvas>
+    </div>
+    <div class="car-panel">
+      <fieldset class="paints"><legend>色をえらぶ</legend>
+        <label><input type="radio" name="paint" data-paint="mint" checked><span style="--c:#8cc9ad"></span>レトロミント</label>
+        <label><input type="radio" name="paint" data-paint="red"><span style="--c:#b3171a"></span>クラシックレッド</label>
+        <label><input type="radio" name="paint" data-paint="sky"><span style="--c:#80bdeb"></span>スカイブルー</label>
+        <label><input type="radio" name="paint" data-paint="cream"><span style="--c:#fae08c"></span>クリームイエロー</label>
+      </fieldset>
+      <div class="car-actions">
+        <button type="button" data-action="open" aria-pressed="false">ドアを開ける</button>
+        <button type="button" data-action="light" aria-pressed="false">ライトをつける</button>
+      </div>
+    </div>
+  </div>
+  <ul class="shelf">
+$toys
+  </ul>
+  <p class="note">おもちゃは色ちがいを含めて全${toy_count}種。無料版で手に入るのは、ミニキーボード、ミニカー・レトロミント、ポップイット・パステルの3つです。そのほかは全機能版で、学習でためたコインと交換できます。おもちゃごとの追加料金はありません。</p>
+</section>
+
+<section class="parents" aria-labelledby="parents-title">
+  <h2 id="parents-title">おうちの方へ</h2>
+  <dl>
+    <div><dt>広告はありません</dt><dd>学習中も、おもちゃで遊ぶときも、広告は一切表示しません。</dd></div>
+    <div><dt>登録はいりません</dt><dd>アカウントもメールアドレスも不要。ダウンロードしてすぐ始められます。</dd></div>
+    <div><dt>記録は端末の中だけ</dt><dd>書いた字や学習の記録を外部に送りません。くわしくは<a href="../privacy/">プライバシーポリシー</a>へ。</dd></div>
+    <div><dt>購入は保護者の画面から</dt><dd>購入や通知の設定は、保護者向けの確認を通った先にあります。</dd></div>
+  </dl>
+</section>
+
+<section class="price" id="price" aria-labelledby="price-title">
+  <h2 id="price-title">まず${free_count}字、無料で。<br>気に入ったら、<wbr>${price}円の買い切り。</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>無料版</h3>
+      <p class="yen">0<small>円</small></p>
+      <ul><li>最初の<strong>${free_count}字</strong>を学習</li><li>手書きの判定、書き順、復習</li><li>スタンプカードとコイン</li><li>おもちゃ3つ</li></ul>
+    </div>
+    <div class="plan full">
+      <h3>全機能版</h3>
+      <p class="yen">${price}<small>円・1回だけ</small></p>
+      <ul><li>${grade}年生の漢字<strong>全${kanji_count}字</strong></li><li>無料版の機能すべて</li><li>全${toy_count}種のおもちゃが対象</li><li>月額料金なし、ファミリー共有対応</li></ul>
+    </div>
+  </div>
+  <a class="get" href="$store_url"><i aria-hidden="true"></i>App Store で無料ダウンロード</a>
+  <p class="terms">全機能版はアプリの中で購入できます。対応機種は ${os}の iPhone・iPad です。</p>
+</section>
+
+<section class="all-kanji" aria-labelledby="all-title">
+  <h2 id="all-title">${grade}年生で習う、${kanji_count}字</h2>
+  <p class="sheet" aria-hidden="true">$kanji_sample</p>
+  <p><a href="kanji/">読み・画数・書き順を一覧で見る</a></p>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">よくある質問</h2>
+$faq
+  <p>使い方や購入の復元は、<a href="../">サポートページ</a>をご覧ください。</p>
+</section>
+
+<section class="last">
+  <img src="images/icon.webp" width="256" height="256" alt="かんじ日和 ${grade}年生のアイコン" loading="lazy">
+  <h2>今日の8問から、はじめよう。</h2>
+  <a class="get" href="$store_url"><i aria-hidden="true"></i>App Store で無料ダウンロード</a>
+</section>
+</main>
+
+<footer class="bottom">
+  <nav aria-label="サイト"><a href="kanji/">${grade}年生の漢字一覧</a>$footer_grades<a href="../">サポート・お問い合わせ</a><a href="../privacy/">プライバシーポリシー</a></nav>
+  <p>書き順のデータは <a href="https://kanjivg.tagaini.net/">KanjiVG</a>（© Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）をもとに、形式を変換して使っています。</p>
+  <p>App Store、Apple Pencil、iPad、iPhone は Apple Inc. の商標です。運営者：かんじ日和</p>
+</footer>
+</body>
+</html>

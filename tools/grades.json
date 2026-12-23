@@ -1,0 +1,23 @@
+{
+  "base": "https://ken00355.github.io/KanjiBiyori-Support/",
+  "grades": [
+    {
+      "grade": 4,
+      "app_name": "かんじ日和 4年生",
+      "app_id": "6844338569",
+      "store_url": "https://apps.apple.com/app/apple-store/id6844338569?pt=129940548&ct=website&mt=8",
+      "campaign": "pt=129940548&ct=website",
+      "kanji_count": 202,
+      "free_count": 30,
+      "price": 300,
+      "toy_count": 19,
+      "os": "iOS 18 / iPadOS 18 以降",
+      "video_date": "2026-12-23",
+      "video_duration": "PT29S",
+      "row_starts": "愛加佐帯奈敗末約利",
+      "hero_kanji": "標",
+      "picker_kanji": ["愛", "飛", "城", "旗", "鏡"],
+      "updated": "2026-12-23"
+    }
+  ]
+}

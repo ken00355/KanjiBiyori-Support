@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$kanji_url">
+<meta name="theme-color" content="#fffaea">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-itunes-app" content="app-id=$app_id, affiliate-data=$campaign">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="かんじ日和">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$kanji_url">
+<meta property="og:image" content="${url}images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="../images/icon-96.png">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="stylesheet" href="../../assets/site/site.css">
+<script type="module" src="../../assets/site/site.js"></script>
+$json_ld
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="top">
+  <a class="brand" href="../"><img src="../images/icon.webp" width="256" height="256" alt=""><span>かんじ日和<small>小学${grade}年生</small></span></a>
+  <a class="get small" href="$store_url">無料で入手</a>
+</header>
+
+<main id="main" class="list-page">
+  <h1>小学${grade}年生で習う漢字一覧 ${kanji_count}字</h1>
+  <p>字を押すと、書き順を1画ずつ見られます。読みは、アプリ「かんじ日和」で練習する主なものをのせています。</p>
+  <nav class="rows" aria-label="五十音の行">
+$row_nav
+  </nav>
+  <p id="kanji-error" role="alert" hidden>書き順を読み込めませんでした。通信を確認して、もう一度押してください。</p>
+  <div class="kanji-index">
+$sections
+  </div>
+  <section class="last">
+    <img src="../images/icon.webp" width="256" height="256" alt="かんじ日和 ${grade}年生のアイコン" loading="lazy">
+    <h2>見て覚えたら、書いて覚えよう。</h2>
+    <p>「かんじ日和」なら、この${kanji_count}字を画面に書いて練習できます。${free_count}字まで無料、広告はありません。</p>
+    <a class="get" href="$store_url"><i aria-hidden="true"></i>App Store で無料ダウンロード</a>
+    <p><a href="../">アプリの紹介を見る</a></p>
+  </section>
+</main>
+
+<dialog id="kanji-dialog" data-strokes="strokes.json" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><span class="count"></span><form method="dialog"><button>とじる</button></form></div>
+  <svg id="dialog-kanji" class="masu" viewBox="0 0 109 109" role="img" aria-label="書き順"><path class="guide" d="M54.5 0V109M0 54.5H109"/><g class="strokes"></g></svg>
+  <p class="readings"></p>
+  <button type="button" class="again" data-replay="dialog-kanji">もう一度見る</button>
+</dialog>
+
+<footer class="bottom">
+  <nav aria-label="サイト"><a href="../">アプリ紹介</a>$footer_grades<a href="../../">サポート・お問い合わせ</a><a href="../../privacy/">プライバシーポリシー</a></nav>
+  <p>書き順のデータは <a href="https://kanjivg.tagaini.net/">KanjiVG</a>（© Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）をもとに、形式を変換して使っています。このページの書き順データも同じライセンスで提供します。</p>
+  <p>App Store は Apple Inc. の商標です。運営者：かんじ日和</p>
+</footer>
+</body>
+</html>

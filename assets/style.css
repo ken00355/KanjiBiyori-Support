@@ -47,7 +47,7 @@ header.site { padding-top: 24px; padding-bottom: 8px; }
 header.site .brand { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
 header.site .brand a { color: inherit; text-decoration: none; }
 nav.site { margin-top: 6px; font-size: 0.95rem; }
-nav.site a { margin-right: 1.2em; }
+nav.site a { display: inline-block; margin-right: 1.2em; }
 
 h1 { font-size: 1.6rem; line-height: 1.4; margin: 0.6em 0 0.4em; }
 h2 {
