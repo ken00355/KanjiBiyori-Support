@@ -220,6 +220,18 @@ class CheckSiteTest(unittest.TestCase):
         self.write(".git/bad.html", "<p>invalid</p>")
         self.assert_no_errors()
 
+    def test_google_verification_file_is_ignored(self):
+        name = "google0123456789abcdef.html"
+        self.write(name, f"google-site-verification: {name}")
+        self.assert_no_errors()
+
+    def test_google_like_page_is_still_checked(self):
+        # 名前が似ていても、中身が違うものやルート以外にあるものは通常のページとして検査する
+        self.write("google0123456789abcdef.html", "<p>invalid</p>")
+        self.assert_error("title", path="google0123456789abcdef.html")
+        self.write("grade4/google01.html", "google-site-verification: google01.html")
+        self.assert_error("title", path="grade4/google01.html")
+
     # --- 1. 相対参照・フラグメント ---
 
     def test_missing_relative_target(self):

@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 BASE_URL = "https://ken00355.github.io/KanjiBiyori-Support/"
 GRADE_DIR_RE = re.compile(r"^grade\d+/")
 EXCLUDED_DIRS = {".git", "tools"}
+GOOGLE_VERIFICATION_RE = re.compile(r"^google[0-9a-f]+\.html$")
 
 # 外部からの読み込みが禁止されている link の rel
 RESOURCE_LINK_RELS = {
@@ -204,6 +205,9 @@ def _discover(root_abs: Path) -> tuple[list[_Page], list[str]]:
                 text = path.read_text(encoding="utf-8", errors="replace")
             except OSError as exc:
                 _error(errors, rel, f"ファイルを読めません: {exc}")
+                continue
+            # Google Search Console の所有権確認用ファイル（ルート直下、決まった1行だけ）はページではない
+            if GOOGLE_VERIFICATION_RE.match(rel) and text.strip() == f"google-site-verification: {rel}":
                 continue
             pages.append(_Page(path, rel, _parse_html(text)))
     pages.sort(key=lambda p: p.rel)
